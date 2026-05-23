@@ -5,9 +5,13 @@ Alchemyst AI — DevOps Internship Assignment
 2) RPC Flow per request
 
 curl POST /v1/chat/completions  {"messages": [...]}
+
   -> VM1  iii-http worker          HTTP trigger
+  
   -> VM3  caller-worker            inference::get_response    (TypeScript)
+  
   -> VM2  inference-worker         inference::run_inference   (Python/LLM)
+  
   <-      returns                  {"result": "<model output>"}
 
 VM2 and VM3 have no public IP. They only make outbound WebSocket connections
