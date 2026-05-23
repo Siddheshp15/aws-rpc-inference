@@ -71,7 +71,6 @@ Wait 7-8 minutes after apply for all VMs to finish their setup scripts.
 curl -X POST http://<PUBLIC_IP>:3111/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{"messages": [{"role": "user", "content": "Hello"}]}'
-```
 ### Tear down
 ```bash
 terraform destroy -auto-approve
@@ -97,6 +96,8 @@ wastes time. Mount EFS with the weights pre-loaded so all replicas share the sam
 
 **SQS queue** - Add SQS between the HTTP gateway and inference workers to decouple intake
 from processing speed and prevent dropped requests during traffic spikes.
+
+
 
 7) Challenges
 
